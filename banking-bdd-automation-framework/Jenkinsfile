@@ -1,0 +1,19 @@
+pipeline {
+    agent any
+    tools {
+        maven 'Maven'
+        jdk 'JDK17'
+    }
+    stages {
+        stage('Test') {
+            steps {
+                sh 'mvn clean test -Dheadless=true'
+            }
+        }
+    }
+    post {
+        always {
+            junit 'target/surefire-reports/*.xml'
+        }
+    }
+}
